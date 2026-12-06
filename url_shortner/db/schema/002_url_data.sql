@@ -1,0 +1,18 @@
+-- +goose Up 
+CREATE TABLE url_data(
+id UUID PRIMARY KEY DEFAULT uuidv7(),
+original_url TEXT NOT NULL,
+short TEXT UNIQUE NOT NULL , 
+visits INT DEFAULT 0,
+owner UUID ,
+expireIn INT DEFAULT NULL,
+CONSTRAINT fk_owner
+FOREIGN KEY(owner) REFERENCES users(id),
+createAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+updatedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+
+
+-- +goose Down
+DROP TABLE url_data;
