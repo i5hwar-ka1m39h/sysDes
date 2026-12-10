@@ -12,11 +12,11 @@ type UrlDatum struct {
 	ID          pgtype.UUID
 	OriginalUrl string
 	Short       string
-	Visits      pgtype.Int4
+	Visits      pgtype.Int8
 	Owner       pgtype.UUID
 	Expirein    pgtype.Int4
-	Createat    pgtype.Timestamp
-	Updatedat   pgtype.Timestamp
+	Createat    interface{}
+	Updatedat   interface{}
 }
 
 type User struct {
@@ -24,6 +24,6 @@ type User struct {
 	Name      pgtype.Text
 	Email     string
 	Password  string
-	Createat  pgtype.Timestamp
-	Updatedat pgtype.Timestamp
+	Createat  interface{}
+	Updatedat interface{}
 }

@@ -1,5 +1,15 @@
 module github.com/i5hwar-ka1m39h/sysDes/url_shortner
 
-go 1.25.0
+go 1.26.0
 
-require github.com/joho/godotenv v1.5.1 // indirect
+require (
+	github.com/jackc/pgx/v5 v5.13.0
+	github.com/joho/godotenv v1.5.1
+)
+
+require (
+	github.com/jackc/pgpassfile v1.0.0 // indirect
+	github.com/jackc/pgservicefile v0.0.0-20240606120523-5a60cdf6a761 // indirect
+	golang.org/x/crypto v0.61.0 // indirect
+	golang.org/x/text v0.45.0 // indirect
+)

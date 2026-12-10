@@ -36,11 +36,11 @@ func (q *Queries) CreateUser(ctx context.Context, arg CreateUserParams) (User, e
 }
 
 const deleteUser = `-- name: DeleteUser :exec
-DELETE FROM users WHERE id = $1
+DELETE FROM users WHERE email = $1
 `
 
-func (q *Queries) DeleteUser(ctx context.Context, id pgtype.UUID) error {
-	_, err := q.db.Exec(ctx, deleteUser, id)
+func (q *Queries) DeleteUser(ctx context.Context, email string) error {
+	_, err := q.db.Exec(ctx, deleteUser, email)
 	return err
 }
 
@@ -76,11 +76,11 @@ func (q *Queries) GetAllUsers(ctx context.Context) ([]User, error) {
 }
 
 const getUser = `-- name: GetUser :one
-SELECT id, name, email, password, createat, updatedat FROM users WHERE id= $1
+SELECT id, name, email, password, createat, updatedat FROM users WHERE email= $1
 `
 
-func (q *Queries) GetUser(ctx context.Context, id pgtype.UUID) (User, error) {
-	row := q.db.QueryRow(ctx, getUser, id)
+func (q *Queries) GetUser(ctx context.Context, email string) (User, error) {
+	row := q.db.QueryRow(ctx, getUser, email)
 	var i User
 	err := row.Scan(
 		&i.ID,
@@ -94,15 +94,15 @@ func (q *Queries) GetUser(ctx context.Context, id pgtype.UUID) (User, error) {
 }
 
 const updatePassword = `-- name: UpdatePassword :exec
-UPDATE users SET password= $2 where id=$1
+UPDATE users SET password= $2 where email=$1
 `
 
 type UpdatePasswordParams struct {
-	ID       pgtype.UUID
+	Email    string
 	Password string
 }
 
 func (q *Queries) UpdatePassword(ctx context.Context, arg UpdatePasswordParams) error {
-	_, err := q.db.Exec(ctx, updatePassword, arg.ID, arg.Password)
+	_, err := q.db.Exec(ctx, updatePassword, arg.Email, arg.Password)
 	return err
 }

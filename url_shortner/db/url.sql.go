@@ -149,9 +149,9 @@ const getVisitCount = `-- name: GetVisitCount :one
 SELECT visits FROM url_data WHERE original_url = $1
 `
 
-func (q *Queries) GetVisitCount(ctx context.Context, originalUrl string) (pgtype.Int4, error) {
+func (q *Queries) GetVisitCount(ctx context.Context, originalUrl string) (pgtype.Int8, error) {
 	row := q.db.QueryRow(ctx, getVisitCount, originalUrl)
-	var visits pgtype.Int4
+	var visits pgtype.Int8
 	err := row.Scan(&visits)
 	return visits, err
 }
